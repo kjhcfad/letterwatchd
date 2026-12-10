@@ -1,4 +1,4 @@
-const BASE = "/api";
+const BASE = "https://letterwatchd-tmdb-proxy.byr0nthedog123.workers.dev/api";
 const IMG = "https://image.tmdb.org/t/p/w500";
 
 const LIST_PATHS = {

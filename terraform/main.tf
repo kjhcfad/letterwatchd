@@ -1,3 +1,4 @@
+
 terraform {
   required_version = ">= 1.14"
 
@@ -10,18 +11,6 @@ terraform {
 }
 
 provider "cloudflare" {}
-
-data "cloudflare_zone" "this" {
-  filter = {
-    name = var.domain
-  }
-}
-
-resource "cloudflare_zone_setting" "min_tls_version" {
-  zone_id    = data.cloudflare_zone.this.zone_id
-  setting_id = "min_tls_version"
-  value      = "1.2"
-}
 
 resource "cloudflare_workers_script" "tmdb_proxy" {
   account_id  = var.account_id
@@ -46,10 +35,4 @@ resource "cloudflare_workers_script" "tmdb_proxy" {
       secret_name = var.secret_name
     },
   ]
-}
-
-resource "cloudflare_workers_route" "api" {
-  zone_id = data.cloudflare_zone.this.zone_id
-  pattern = "${var.domain}/api/*"
-  script  = cloudflare_workers_script.tmdb_proxy.script_name
 }
